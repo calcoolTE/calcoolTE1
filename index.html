@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Калькулятор натяжных потолков</title>
+  <title>РђРЅСѓСЃ</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -44,32 +44,32 @@
 </head>
 <body>
   <div class="app">
-    <h1>Расчёт натяжного потолка</h1>
-    <p class="subtitle">Узнайте примерную стоимость за 20 секунд</p>
+    <h1>ГђГ Г±Г·ВёГІ Г­Г ГІГїГ¦Г­Г®ГЈГ® ГЇГ®ГІГ®Г«ГЄГ </h1>
+    <p class="subtitle">Г“Г§Г­Г Г©ГІГҐ ГЇГ°ГЁГ¬ГҐГ°Г­ГіГѕ Г±ГІГ®ГЁГ¬Г®Г±ГІГј Г§Г  20 Г±ГҐГЄГіГ­Г¤</p>
 
     <div class="group">
       <div class="label-row">
-        <span>Площадь помещения</span>
-        <span class="val-badge"><span id="areaVal">18</span> м?</span>
+        <span>ГЏГ«Г®Г№Г Г¤Гј ГЇГ®Г¬ГҐГ№ГҐГ­ГЁГї</span>
+        <span class="val-badge"><span id="areaVal">18</span> Г¬?</span>
       </div>
       <input type="range" id="area" min="5" max="80" value="18" />
     </div>
 
     <div class="group">
-      <div class="label-row"><span>Тип полотна</span></div>
+      <div class="label-row"><span>Г’ГЁГЇ ГЇГ®Г«Г®ГІГ­Г </span></div>
       <div class="options" id="materialOptions">
-        <button class="opt-btn active" data-name="Матовый ПВХ" data-price="650">Матовый<span>650 ?/м?</span></button>
-        <button class="opt-btn" data-name="Сатиновый ПВХ" data-price="700">Сатиновый<span>700 ?/м?</span></button>
-        <button class="opt-btn" data-name="Глянцевый ПВХ" data-price="750">Глянцевый<span>750 ?/м?</span></button>
-        <button class="opt-btn" data-name="Тканевый" data-price="1400">Тканевый<span>1 400 ?/м?</span></button>
+        <button class="opt-btn active" data-name="ГЊГ ГІГ®ГўГ»Г© ГЏГ‚Г•" data-price="650">ГЊГ ГІГ®ГўГ»Г©<span>650 ?/Г¬?</span></button>
+        <button class="opt-btn" data-name="Г‘Г ГІГЁГ­Г®ГўГ»Г© ГЏГ‚Г•" data-price="700">Г‘Г ГІГЁГ­Г®ГўГ»Г©<span>700 ?/Г¬?</span></button>
+        <button class="opt-btn" data-name="ГѓГ«ГїГ­Г¶ГҐГўГ»Г© ГЏГ‚Г•" data-price="750">ГѓГ«ГїГ­Г¶ГҐГўГ»Г©<span>750 ?/Г¬?</span></button>
+        <button class="opt-btn" data-name="Г’ГЄГ Г­ГҐГўГ»Г©" data-price="1400">Г’ГЄГ Г­ГҐГўГ»Г©<span>1 400 ?/Г¬?</span></button>
       </div>
     </div>
 
     <div class="group">
-      <div class="label-row"><span>Дополнительные работы</span></div>
+      <div class="label-row"><span>Г„Г®ГЇГ®Г«Г­ГЁГІГҐГ«ГјГ­Г»ГҐ Г°Г ГЎГ®ГІГ»</span></div>
       <div class="counters">
         <div class="counter-box">
-          <div class="counter-title">Светильники (450 ?)</div>
+          <div class="counter-title">Г‘ГўГҐГІГЁГ«ГјГ­ГЁГЄГЁ (450 ?)</div>
           <div class="counter-ctrl">
             <button class="c-btn" onclick="change('lights', -1)">?</button>
             <span class="c-val" id="lights">6</span>
@@ -77,7 +77,7 @@
           </div>
         </div>
         <div class="counter-box">
-          <div class="counter-title">Люстры (600 ?)</div>
+          <div class="counter-title">Г‹ГѕГ±ГІГ°Г» (600 ?)</div>
           <div class="counter-ctrl">
             <button class="c-btn" onclick="change('chandeliers', -1)">?</button>
             <span class="c-val" id="chandeliers">1</span>
@@ -85,7 +85,7 @@
           </div>
         </div>
         <div class="counter-box">
-          <div class="counter-title">Углы (4 бесплатно, +250 ?)</div>
+          <div class="counter-title">Г“ГЈГ«Г» (4 ГЎГҐГ±ГЇГ«Г ГІГ­Г®, +250 ?)</div>
           <div class="counter-ctrl">
             <button class="c-btn" onclick="change('corners', -1)">?</button>
             <span class="c-val" id="corners">4</span>
@@ -93,7 +93,7 @@
           </div>
         </div>
         <div class="counter-box">
-          <div class="counter-title">Скрытый карниз, м (1200 ?)</div>
+          <div class="counter-title">Г‘ГЄГ°Г»ГІГ»Г© ГЄГ Г°Г­ГЁГ§, Г¬ (1200 ?)</div>
           <div class="counter-ctrl">
             <button class="c-btn" onclick="change('cornice', -1)">?</button>
             <span class="c-val" id="cornice">0</span>
@@ -104,21 +104,21 @@
     </div>
 
     <div class="total-card">
-      <div class="total-label">Примерная стоимость под ключ</div>
+      <div class="total-label">ГЏГ°ГЁГ¬ГҐГ°Г­Г Гї Г±ГІГ®ГЁГ¬Г®Г±ГІГј ГЇГ®Г¤ ГЄГ«ГѕГ·</div>
       <div class="total-price" id="totalPrice">15 000 ?</div>
-      <div class="total-note">Включены полотно, профиль и монтаж</div>
+      <div class="total-note">Г‚ГЄГ«ГѕГ·ГҐГ­Г» ГЇГ®Г«Г®ГІГ­Г®, ГЇГ°Г®ГґГЁГ«Гј ГЁ Г¬Г®Г­ГІГ Г¦</div>
     </div>
 
-    <button class="tg-btn" onclick="sendToTelegram()">Отправить расчёт и записаться на замер</button>
+    <button class="tg-btn" onclick="sendToTelegram()">ГЋГІГЇГ°Г ГўГЁГІГј Г°Г Г±Г·ВёГІ ГЁ Г§Г ГЇГЁГ±Г ГІГјГ±Гї Г­Г  Г§Г Г¬ГҐГ°</button>
   </div>
 
   <script>
-    // Впиши сюда свой Telegram username (без @) для демо
+    // Г‚ГЇГЁГёГЁ Г±ГѕГ¤Г  Г±ГўГ®Г© Telegram username (ГЎГҐГ§ @) Г¤Г«Гї Г¤ГҐГ¬Г®
     const TG_USERNAME = "your_username";
 
     const state = {
       area: 18,
-      materialName: "Матовый ПВХ",
+      materialName: "ГЊГ ГІГ®ГўГ»Г© ГЏГ‚Г•",
       materialPrice: 650,
       lights: 6,
       chandeliers: 1,
@@ -164,14 +164,14 @@
     }
 
     function sendToTelegram() {
-      const text = `Здравствуйте! Сделал расчёт потолка в калькуляторе:\n` +
-        `• Площадь: ${state.area} м?\n` +
-        `• Полотно: ${state.materialName}\n` +
-        `• Светильники: ${state.lights} шт.\n` +
-        `• Люстры: ${state.chandeliers} шт.\n` +
-        `• Углы: ${state.corners} шт.\n` +
-        `• Скрытый карниз: ${state.cornice} м\n` +
-        `Итого: ~${getTotal().toLocaleString("ru-RU")} ?.\nПодскажите, когда можно сделать замер?`;
+      const text = `Г‡Г¤Г°Г ГўГ±ГІГўГіГ©ГІГҐ! Г‘Г¤ГҐГ«Г Г« Г°Г Г±Г·ВёГІ ГЇГ®ГІГ®Г«ГЄГ  Гў ГЄГ Г«ГјГЄГіГ«ГїГІГ®Г°ГҐ:\n` +
+        `вЂў ГЏГ«Г®Г№Г Г¤Гј: ${state.area} Г¬?\n` +
+        `вЂў ГЏГ®Г«Г®ГІГ­Г®: ${state.materialName}\n` +
+        `вЂў Г‘ГўГҐГІГЁГ«ГјГ­ГЁГЄГЁ: ${state.lights} ГёГІ.\n` +
+        `вЂў Г‹ГѕГ±ГІГ°Г»: ${state.chandeliers} ГёГІ.\n` +
+        `вЂў Г“ГЈГ«Г»: ${state.corners} ГёГІ.\n` +
+        `вЂў Г‘ГЄГ°Г»ГІГ»Г© ГЄГ Г°Г­ГЁГ§: ${state.cornice} Г¬\n` +
+        `Г€ГІГ®ГЈГ®: ~${getTotal().toLocaleString("ru-RU")} ?.\nГЏГ®Г¤Г±ГЄГ Г¦ГЁГІГҐ, ГЄГ®ГЈГ¤Г  Г¬Г®Г¦Г­Г® Г±Г¤ГҐГ«Г ГІГј Г§Г Г¬ГҐГ°?`;
       window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(text)}`, "_blank");
     }
 
