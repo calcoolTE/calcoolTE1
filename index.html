@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор натяжных потолков</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 460px; background: var(--card); border-radius: 20px; padding: 22px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .group { margin-bottom: 18px; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+    .val-badge { color: var(--accent); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt-btn { background: #0f172a; border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 12px; cursor: pointer; font-size: 13px; text-align: left; transition: 0.2s; }
+    .opt-btn span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .opt-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .counters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .counter-box { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .counter-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .counter-ctrl { display: flex; justify-content: space-between; align-items: center; }
+    .c-btn { width: 30px; height: 30px; border-radius: 8px; border: none; background: var(--card); color: var(--text); font-size: 18px; cursor: pointer; }
+    .c-btn:hover { background: var(--border); }
+    .c-val { font-weight: 700; font-size: 16px; }
+    .total-card { background: linear-gradient(135deg, #0ea5e9, #2563eb); border-radius: 16px; padding: 18px; margin-top: 20px; text-align: center; }
+    .total-label { font-size: 13px; opacity: 0.9; }
+    .total-price { font-size: 32px; font-weight: 800; margin: 4px 0 8px; }
+    .total-note { font-size: 12px; opacity: 0.85; }
+    .tg-btn { width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px; background: #22c55e; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tg-btn:hover { background: #16a34a; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Расчёт натяжного потолка</h1>
+    <p class="subtitle">Узнайте примерную стоимость за 20 секунд</p>
+
+    <div class="group">
+      <div class="label-row">
+        <span>Площадь помещения</span>
+        <span class="val-badge"><span id="areaVal">18</span> м?</span>
+      </div>
+      <input type="range" id="area" min="5" max="80" value="18" />
+    </div>
+
+    <div class="group">
+      <div class="label-row"><span>Тип полотна</span></div>
+      <div class="options" id="materialOptions">
+        <button class="opt-btn active" data-name="Матовый ПВХ" data-price="650">Матовый<span>650 ?/м?</span></button>
+        <button class="opt-btn" data-name="Сатиновый ПВХ" data-price="700">Сатиновый<span>700 ?/м?</span></button>
+        <button class="opt-btn" data-name="Глянцевый ПВХ" data-price="750">Глянцевый<span>750 ?/м?</span></button>
+        <button class="opt-btn" data-name="Тканевый" data-price="1400">Тканевый<span>1 400 ?/м?</span></button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="label-row"><span>Дополнительные работы</span></div>
+      <div class="counters">
+        <div class="counter-box">
+          <div class="counter-title">Светильники (450 ?)</div>
+          <div class="counter-ctrl">
+            <button class="c-btn" onclick="change('lights', -1)">?</button>
+            <span class="c-val" id="lights">6</span>
+            <button class="c-btn" onclick="change('lights', 1)">+</button>
+          </div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-title">Люстры (600 ?)</div>
+          <div class="counter-ctrl">
+            <button class="c-btn" onclick="change('chandeliers', -1)">?</button>
+            <span class="c-val" id="chandeliers">1</span>
+            <button class="c-btn" onclick="change('chandeliers', 1)">+</button>
+          </div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-title">Углы (4 бесплатно, +250 ?)</div>
+          <div class="counter-ctrl">
+            <button class="c-btn" onclick="change('corners', -1)">?</button>
+            <span class="c-val" id="corners">4</span>
+            <button class="c-btn" onclick="change('corners', 1)">+</button>
+          </div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-title">Скрытый карниз, м (1200 ?)</div>
+          <div class="counter-ctrl">
+            <button class="c-btn" onclick="change('cornice', -1)">?</button>
+            <span class="c-val" id="cornice">0</span>
+            <button class="c-btn" onclick="change('cornice', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-card">
+      <div class="total-label">Примерная стоимость под ключ</div>
+      <div class="total-price" id="totalPrice">15 000 ?</div>
+      <div class="total-note">Включены полотно, профиль и монтаж</div>
+    </div>
+
+    <button class="tg-btn" onclick="sendToTelegram()">Отправить расчёт и записаться на замер</button>
+  </div>
+
+  <script>
+    // Впиши сюда свой Telegram username (без @) для демо
+    const TG_USERNAME = "your_username";
+
+    const state = {
+      area: 18,
+      materialName: "Матовый ПВХ",
+      materialPrice: 650,
+      lights: 6,
+      chandeliers: 1,
+      corners: 4,
+      cornice: 0
+    };
+
+    const areaInput = document.getElementById("area");
+    areaInput.addEventListener("input", () => {
+      state.area = Number(areaInput.value);
+      document.getElementById("areaVal").textContent = state.area;
+      calc();
+    });
+
+    document.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.materialName = btn.dataset.name;
+        state.materialPrice = Number(btn.dataset.price);
+        calc();
+      });
+    });
+
+    function change(field, delta) {
+      const min = field === "corners" ? 4 : 0;
+      state[field] = Math.max(min, state[field] + delta);
+      document.getElementById(field).textContent = state[field];
+      calc();
+    }
+
+    function getTotal() {
+      const base = state.area * state.materialPrice;
+      const lights = state.lights * 450;
+      const chandeliers = state.chandeliers * 600;
+      const extraCorners = Math.max(0, state.corners - 4) * 250;
+      const cornice = state.cornice * 1200;
+      return base + lights + chandeliers + extraCorners + cornice;
+    }
+
+    function calc() {
+      document.getElementById("totalPrice").textContent = getTotal().toLocaleString("ru-RU") + " ?";
+    }
+
+    function sendToTelegram() {
+      const text = `Здравствуйте! Сделал расчёт потолка в калькуляторе:\n` +
+        `• Площадь: ${state.area} м?\n` +
+        `• Полотно: ${state.materialName}\n` +
+        `• Светильники: ${state.lights} шт.\n` +
+        `• Люстры: ${state.chandeliers} шт.\n` +
+        `• Углы: ${state.corners} шт.\n` +
+        `• Скрытый карниз: ${state.cornice} м\n` +
+        `Итого: ~${getTotal().toLocaleString("ru-RU")} ?.\nПодскажите, когда можно сделать замер?`;
+      window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    calc();
+  </script>
+</body>
+</html>
